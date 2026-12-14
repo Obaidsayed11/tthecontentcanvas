@@ -1,0 +1,190 @@
+@import "tailwindcss";
+
+/* ============================================================
+   THE CONTENT CANVAS — design tokens
+   Paper, ink and three pigments. Everything else is derived.
+   ============================================================ */
+@theme {
+  --color-ivory: #f3ebdd;       /* the canvas */
+  --color-parchment: #e9dfce;   /* second sheet */
+  --color-bone: #faf5ec;        /* highlight paper */
+  --color-terracotta: #b95645;  /* primary pigment (large type / fills) */
+  --color-brick: #a94339;       /* accessible red for small text */
+  --color-mustard: #d7ad43;     /* highlighter */
+  --color-charcoal: #242321;    /* ink */
+  --color-cocoa: #4a3f35;       /* logo brown */
+  --color-muted: #5b5650;       /* secondary text on ivory (≈6:1) */
+  --color-sage: #d9ddd0;
+  --color-sage-deep: #8f9a7e;
+
+  --font-display: var(--font-anton), "Impact", "Arial Narrow", sans-serif;
+  --font-serif: var(--font-cormorant), "Georgia", serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
+  --font-hand: var(--font-caveat), cursive;
+
+  --ease-paper: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-ink: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+:root {
+  --gutter: clamp(1rem, 3.2vw, 3rem);
+  --header-h: 4.5rem;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .14 0 0 0 0 .13 0 0 0 0 .12 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+html {
+  background: var(--color-ivory);
+  color: var(--color-charcoal);
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+body {
+  font-family: var(--font-sans);
+  overflow-x: clip;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--color-mustard); color: var(--color-charcoal); }
+
+/* Paper grain: one fixed layer for the whole site — cheap, no repaint on scroll */
+.grain::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  background-image: var(--grain);
+  opacity: 0.22;
+  mix-blend-mode: multiply;
+}
+
+/* Lenis */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-smooth [data-lenis-prevent] { overscroll-behavior: contain; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* Focus — always visible, never removed */
+:focus-visible { outline: 2px solid var(--color-brick); outline-offset: 4px; border-radius: 2px; }
+.on-dark :focus-visible, .on-dark:focus-visible { outline-color: var(--color-mustard); }
+
+/* Custom cursor hides the native one only on fine pointers when JS is running */
+html.has-cursor, html.has-cursor a, html.has-cursor button, html.has-cursor [role="button"] { cursor: none; }
+html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor: text; }
+
+/* ---------- typographic utilities ---------- */
+@utility display {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  line-height: 0.86;
+  letter-spacing: -0.01em;
+  font-weight: 400;
+}
+@utility editorial {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+@utility gutter { padding-inline: var(--gutter); }
+
+/* Highlighter marker — the brand's signature emphasis */
+.hl {
+  position: relative;
+  white-space: nowrap;
+  isolation: isolate;
+}
+.hl::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.18em -0.08em 0.06em;
+  background: var(--color-mustard);
+  transform: skewX(-6deg) rotate(-1deg);
+  transform-origin: left center;
+  border-radius: 2px;
+}
+.hl-terra::before { background: var(--color-terracotta); }
+.hl-sage::before { background: var(--color-sage); }
+
+/* Mask for line reveals */
+.line-mask { overflow: clip; padding-bottom: 0.04em; margin-bottom: -0.04em; }
+
+/* Torn-paper edge used between sections */
+.torn-top {
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V9l40 5 38-9 52 8 46-10 40 9 60-7 34 6 58-9 44 8 50-6 42 8 56-10 38 7 62-8 40 9 48-7 54 8 36-6 58 9 46-10 44 8 60-6 32 7 58-9 42 7 46-5 36 6V24z'/%3E%3C/svg%3E") top / 100% 24px no-repeat, linear-gradient(#000, #000) 0 23px / 100% calc(100% - 23px) no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 24' preserveAspectRatio='none'%3E%3Cpath d='M0 24V9l40 5 38-9 52 8 46-10 40 9 60-7 34 6 58-9 44 8 50-6 42 8 56-10 38 7 62-8 40 9 48-7 54 8 36-6 58 9 46-10 44 8 60-6 32 7 58-9 42 7 46-5 36 6V24z'/%3E%3C/svg%3E") top / 100% 24px no-repeat, linear-gradient(#000, #000) 0 23px / 100% calc(100% - 23px) no-repeat;
+  margin-top: -22px;
+  padding-top: 22px;
+}
+
+/* Tape strip */
+.tape {
+  background: color-mix(in oklab, var(--color-bone) 70%, transparent);
+  box-shadow: 0 1px 0 rgb(0 0 0 / 0.04);
+  backdrop-filter: blur(1px);
+}
+
+/* Cutout shadow — paper lifted off the canvas (kept subtle) */
+.lift { box-shadow: 0 1px 0 rgb(36 35 33 / 0.06), 0 14px 30px -18px rgb(36 35 33 / 0.45); }
+
+/* Marquee */
+@keyframes marquee { to { transform: translate3d(-50%, 0, 0); } }
+.marquee-track { animation: marquee var(--marquee-speed, 38s) linear infinite; will-change: transform; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+
+/* Reel "playing" progress bar */
+@keyframes reel { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.reel-progress { transform-origin: left; animation: reel 6s linear infinite; }
+
+/* Pre-hydration hide for animated elements: only when JS is confirmed running,
+   so crawlers and no-JS visitors always get visible content. */
+html.js [data-reveal] { visibility: hidden; }
+html.js.reduced [data-reveal],
+html.js.failsafe [data-reveal] { visibility: visible; }
+
+/* Hide scrollbars on horizontal rails (content stays scrollable + keyboard reachable) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Hero headline: CSS-driven so it paints before JS (protects LCP) ---------- */
+@keyframes line-up {
+  from { transform: translate3d(0, 108%, 0) rotate(3deg); }
+  to { transform: none; }
+}
+@keyframes marker-swipe {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+/* The line's single child must be inline-block or flex (set in markup) so transforms apply. */
+.hero-line > span {
+  transform-origin: left bottom;
+  animation: line-up 1.25s var(--ease-paper) both;
+  animation-delay: calc(var(--i, 0) * 110ms + 120ms);
+}
+.hero-marker {
+  transform-origin: left center;
+  animation: marker-swipe 0.9s var(--ease-ink) 0.85s both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translate3d(0, 24px, 0); }
+  to { opacity: 1; transform: none; }
+}
+/* Hero copy + CTAs: CSS entrance so the LCP text never waits on JavaScript. */
+.hero-fade { animation: fade-up 0.9s var(--ease-paper) both; animation-delay: var(--d, 0.45s); }
