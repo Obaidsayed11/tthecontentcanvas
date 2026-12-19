@@ -13,10 +13,12 @@ export type Testimonial = {
 
 export const testimonials: Testimonial[] = [
   {
-    quote: "Your client's words go here — a short, specific sentence about what changed after working together.",
-    name: "Client name",
-    role: "Role",
-    company: "Company",
+    // Real client: Sana, founder of Edutod (instagram.com/edutodofficial). Replace the quote with
+    // her own words, then remove `placeholder: true`.
+    quote: "Sana's words go here — one or two lines, in her own voice, about working with The Content Canvas.",
+    name: "Sana",
+    role: "Founder",
+    company: "Edutod (@edutodofficial)",
     placeholder: true,
   },
   {

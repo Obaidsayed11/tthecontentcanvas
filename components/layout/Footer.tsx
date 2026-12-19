@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Instagram, Mail, MessageCircle, ArrowUp } from "lucide-react";
+import { Instagram, Mail, ArrowUp } from "lucide-react";
 import { nav, site } from "@/lib/site";
 import { services } from "@/content/services";
 import { RollText } from "@/components/ui/RollLink";
@@ -17,7 +17,7 @@ export default function Footer() {
         <div className="md:col-span-4">
           <p className="font-serif text-3xl">The Content Canvas</p>
           <p className="mt-2 text-sm text-ivory/80">{site.tagline}.</p>
-          <p className="eyebrow mt-6 text-ivory/85">{site.motto}</p>
+          <p className="motto mt-6 text-ivory/90">{site.motto}</p>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-2">
@@ -60,13 +60,6 @@ export default function Footer() {
                 <Mail className="size-4" aria-hidden="true" /> {site.email}
               </a>
               {site.emailIsPlaceholder && <span className="ml-2 align-middle text-[0.6rem] uppercase tracking-widest text-ivory/80">placeholder</span>}
-            </li>
-            <li>
-              <a href={site.whatsapp} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2.5 hover:text-mustard">
-                <MessageCircle className="size-4" aria-hidden="true" /> WhatsApp
-                <span className="sr-only">(opens in a new tab)</span>
-              </a>
-              {site.whatsappIsPlaceholder && <span className="ml-2 align-middle text-[0.6rem] uppercase tracking-widest text-ivory/80">placeholder</span>}
             </li>
           </ul>
         </div>

@@ -1,3 +1,4 @@
+import { site } from "@/lib/site";
 import { NextResponse } from "next/server";
 import { contactSchema } from "@/lib/contact-schema";
 
@@ -52,12 +53,15 @@ export async function POST(req: Request) {
   if (company_site) return NextResponse.json({ ok: true });
 
   const key = process.env.RESEND_API_KEY;
-  const to = process.env.CONTACT_TO_EMAIL;
-  const from = process.env.CONTACT_FROM_EMAIL;
-  if (!key || !to || !from) {
-    console.error("[contact] Email delivery is not configured (RESEND_API_KEY / CONTACT_TO_EMAIL / CONTACT_FROM_EMAIL).");
+  // Enquiries go to the studio inbox (site.email) unless CONTACT_TO_EMAIL overrides it.
+  const to = process.env.CONTACT_TO_EMAIL?.trim() || site.email;
+  // Resend's shared sender works without a verified domain, but only delivers to the email the
+  // Resend account was created with. Verify a domain and set CONTACT_FROM_EMAIL to send from it.
+  const from = process.env.CONTACT_FROM_EMAIL?.trim() || "The Content Canvas <onboarding@resend.dev>";
+  if (!key) {
+    console.error("[contact] Email delivery is not configured (RESEND_API_KEY missing).");
     return NextResponse.json(
-      { error: "Our contact form isn't connected yet. Please reach us on Instagram or email in the meantime." },
+      { error: `Our contact form isn't connected yet. Please email us at ${site.email} or message us on Instagram.` },
       { status: 503 },
     );
   }

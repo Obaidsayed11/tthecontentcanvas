@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instagram, Mail, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Instagram, Mail, ArrowUpRight } from "lucide-react";
 import PageHero from "@/components/layout/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import { buildMetadata } from "@/lib/metadata";
@@ -23,7 +23,6 @@ export default function ContactPage() {
   const direct = [
     { href: site.instagram.url, label: "Instagram", value: site.instagram.handle, Icon: Instagram, external: true, placeholder: false },
     { href: `mailto:${site.email}`, label: "Email", value: site.email, Icon: Mail, external: false, placeholder: site.emailIsPlaceholder },
-    { href: site.whatsapp, label: "WhatsApp", value: site.whatsappIsPlaceholder ? "Number to be added" : "Message us", Icon: MessageCircle, external: true, placeholder: site.whatsappIsPlaceholder },
   ];
   return (
     <>

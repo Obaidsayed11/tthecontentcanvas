@@ -14,8 +14,8 @@ npm run build && npm start   # production
 | What | Where |
 | --- | --- |
 | Domain (canonicals, sitemap, OG) | `NEXT_PUBLIC_SITE_URL` in `.env.local` |
-| Email, WhatsApp | `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_WHATSAPP_URL` (shown as "placeholder" until set, and kept out of JSON-LD) |
-| Contact form delivery | `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` (server-only) |
+| Email | Set to sayedalvara@gmail.com in `lib/site.ts` (override with `NEXT_PUBLIC_CONTACT_EMAIL`). Contact is email-only. |
+| Contact form delivery | `RESEND_API_KEY` (server-only). Enquiries go to the site email. Optional: `CONTACT_TO_EMAIL`, `CONTACT_FROM_EMAIL` |
 | Testimonials | `content/testimonials.ts` — real quotes only; remove `placeholder: true` |
 | Client projects | `content/work.ts` — placeholder entries are `noindex` and excluded from the sitemap until `status: "published"` |
 | Budget ranges in the form | `lib/contact-schema.ts` |

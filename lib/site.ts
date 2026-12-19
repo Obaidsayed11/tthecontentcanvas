@@ -1,6 +1,7 @@
 /**
  * Single source of truth for business details.
  * Anything marked PLACEHOLDER must be replaced (via .env) before launch.
+ * Contact is by email only (no WhatsApp/phone).
  * Nothing here is invented: address, phone, hours and ratings are deliberately absent.
  */
 // NEXT_PUBLIC_* must be read with static property access so Next can inline them in client bundles.
@@ -21,11 +22,10 @@ export const site = {
     handle: "@_thecontentcanvas_",
     url: "https://www.instagram.com/_thecontentcanvas_/",
   },
-  email: pick(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "hello@example.com"), // PLACEHOLDER
-  whatsapp: pick(process.env.NEXT_PUBLIC_WHATSAPP_URL, "https://wa.me/910000000000"), // PLACEHOLDER
-  /** True while a detail is still a placeholder — used to label it in the UI and keep it out of JSON-LD. */
-  emailIsPlaceholder: !process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim(),
-  whatsappIsPlaceholder: !process.env.NEXT_PUBLIC_WHATSAPP_URL?.trim(),
+  /** Studio inbox: shown on the site and where contact-form enquiries are delivered. */
+  email: pick(process.env.NEXT_PUBLIC_CONTACT_EMAIL, "sayedalvara@gmail.com"),
+  /** Kept for the UI/JSON-LD checks; the real address is set above. */
+  emailIsPlaceholder: false,
 } as const;
 
 export const nav = [

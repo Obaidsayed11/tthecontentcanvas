@@ -118,7 +118,7 @@ export default function Hero() {
           <span className="text-terracotta"> + </span>
           digital experience studio
         </p>
-        <p data-hero-fade data-reveal="manual" className="eyebrow hidden text-right sm:block">
+        <p data-hero-fade data-reveal="manual" className="motto hidden text-right text-[0.78rem] tracking-[0.24em] xl:block">
           {site.motto}
         </p>
       </div>
@@ -199,7 +199,13 @@ export default function Hero() {
         {/* Sticky note */}
         <div data-depth="1.6" className="absolute right-[5vw] top-[49vh] w-[31vw] md:right-[37vw] md:top-[12vh] md:w-[12vw]">
           <div data-piece data-rot="-6" data-reveal="manual" className="bg-mustard p-3 text-charcoal lift md:p-4">
-            <p className="font-hand text-[clamp(0.95rem,1.6vw,1.6rem)] leading-tight">content › strategy › growth</p>
+            <p className="motto text-[clamp(0.7rem,1.05vw,1rem)] leading-[1.6] tracking-[0.2em]">
+              Content <span className="text-brick">&gt;</span>
+              <br />
+              Strategy <span className="text-brick">&gt;</span>
+              <br />
+              Growth
+            </p>
             <Burst className="mt-2 w-8 text-terracotta" strokeWidth={4} />
           </div>
         </div>

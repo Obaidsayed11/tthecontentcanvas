@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Instagram, Mail, MessageCircle, PenLine } from "lucide-react";
+import { ArrowUpRight, Instagram, Mail, PenLine } from "lucide-react";
 import Magnetic from "@/components/motion/Magnetic";
 import Poster from "@/components/visuals/Poster";
 import { CurlyArrow, Sparkle } from "@/components/visuals/Doodles";
@@ -7,14 +7,13 @@ import { site } from "@/lib/site";
 
 /**
  * The closing spread. A terracotta sheet that runs straight into the brick footer,
- * with one big magnetic invitation and four ways to reach the studio.
+ * with one big magnetic invitation and three ways to reach the studio.
  */
 export default function FinalCTA() {
   const links = [
     { href: "/contact", label: "Start a project", Icon: PenLine, external: false, note: undefined },
     { href: site.instagram.url, label: "Instagram", Icon: Instagram, external: true, note: site.instagram.handle },
     { href: `mailto:${site.email}`, label: "Email", Icon: Mail, external: false, note: site.email + (site.emailIsPlaceholder ? " (placeholder)" : "") },
-    { href: site.whatsapp, label: "WhatsApp", Icon: MessageCircle, external: true, note: site.whatsappIsPlaceholder ? "number to be added" : "Message us" },
   ];
   return (
     <section aria-labelledby="cta-title" className="on-dark torn-top relative overflow-clip bg-terracotta pb-20 pt-28 text-ivory md:pb-28 md:pt-40">
@@ -66,7 +65,7 @@ export default function FinalCTA() {
 
           <ul className="grid gap-px overflow-hidden rounded-sm bg-ivory/20 sm:grid-cols-2 md:col-span-7">
             {links.map(({ href, label, Icon, external, note }) => (
-              <li key={label} className="bg-brick">
+              <li key={label} className={label === "Email" ? "bg-brick sm:col-span-2" : "bg-brick"}>
                 <a
                   href={href}
                   {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}

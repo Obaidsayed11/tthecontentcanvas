@@ -79,7 +79,7 @@ export default function PageTransition() {
       <div className="absolute inset-0 opacity-25 mix-blend-multiply [background-image:var(--grain)]" />
       <div data-sheet-mark className="relative text-center">
         <p className="font-serif text-[clamp(2.5rem,7vw,6rem)] leading-none">Thecontentcanvas</p>
-        <p className="eyebrow mt-4 text-ivory/80">{site.motto}</p>
+        <p className="motto mt-4 text-ivory/85">{site.motto}</p>
       </div>
     </div>
   );

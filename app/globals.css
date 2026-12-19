@@ -94,6 +94,15 @@ html.has-cursor input, html.has-cursor textarea, html.has-cursor select { cursor
   text-transform: uppercase;
 }
 @utility gutter { padding-inline: var(--gutter); }
+/* "Content > Strategy > Growth" — set like the Instagram tagline: spaced serif capitals */
+@utility motto {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.3;
+}
 
 /* Highlighter marker — the brand's signature emphasis */
 .hl {

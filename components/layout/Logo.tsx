@@ -9,7 +9,7 @@ export default function Logo({ className, withMotto = false }: { className?: str
         Thecontentcanvas
       </span>
       {withMotto && (
-        <span className="mt-1.5 text-[0.55rem] font-semibold tracking-[0.32em] uppercase opacity-70">
+        <span className="motto mt-1.5 text-[0.6rem] tracking-[0.32em] opacity-80">
           Content &gt; Strategy &gt; Growth
         </span>
       )}
